@@ -430,7 +430,7 @@ function HabitsToday({ today, className }: { today: string; className?: string }
         title="Habits"
         sub={s.habits.length ? `${done} of ${s.habits.length} done today` : 'Add habits in Me to track them here.'}
         action={
-          <a href="#/me" className="text-[13px] text-ink-2 hover:text-ink">
+          <a href="#me" className="text-[13px] text-ink-2 hover:text-ink">
             Edit
           </a>
         }
@@ -499,7 +499,7 @@ function LifeStrip({ today, now, className }: { today: string; now: Date; classN
           label: 'Days alive',
           value: '–',
           sub: (
-            <a className="underline" href="#/me">
+            <a className="underline" href="#me">
               Add your birthday
             </a>
           ),
@@ -528,7 +528,7 @@ function LifeStrip({ today, now, className }: { today: string; now: Date; classN
     <Panel className={className}>
       <div className="mb-4 flex items-baseline justify-between gap-3">
         <h2 className="display text-[30px] text-ink sm:text-[34px]">Your life, counted</h2>
-        <a href="#/me" className="shrink-0 text-[13px] text-ink-2 hover:text-ink">
+        <a href="#me" className="shrink-0 text-[13px] text-ink-2 hover:text-ink">
           More numbers
         </a>
       </div>

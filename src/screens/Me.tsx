@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { Download, Plus, Upload, X } from 'lucide-react'
+import { Copy, Download, Plus, Upload, X } from 'lucide-react'
 import { type ReactNode, useRef } from 'react'
 import { Button, ConfirmButton, Dot, Field, IconButton, Odo, Panel, PanelHead, ScreenHeader, Segmented, Select, TextInput } from '../components/ui'
 import { areaOf, lifeNumbers, suggestedCalories, tone } from '../lib/calc'
@@ -407,6 +407,18 @@ function DataPanel({ className }: { className?: string }) {
       <div className="flex flex-wrap gap-2">
         <Button onClick={exportData}>
           <Download size={15} /> Download backup
+        </Button>
+        <Button
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(JSON.stringify(pickData(useStore.getState())))
+              showToast('Backup copied. Paste it somewhere safe.')
+            } catch {
+              showToast('Copying isn’t allowed here. Use Download backup instead.')
+            }
+          }}
+        >
+          <Copy size={15} /> Copy backup
         </Button>
         <Button onClick={() => file.current?.click()}>
           <Upload size={15} /> Restore a backup

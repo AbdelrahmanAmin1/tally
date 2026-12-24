@@ -12,7 +12,7 @@ export default function Onboarding() {
   const [name, setName] = useState('')
   const [currency, setCurrency] = useState(s.profile.currency)
   return (
-    <div className="min-h-dvh px-3.5 py-5 sm:py-12">
+    <div className="min-h-dvh px-3.5 pb-5 pt-[calc(20px+env(safe-area-inset-top))] sm:pb-12 sm:pt-[calc(48px+env(safe-area-inset-top))]">
       <div className="app-bg" aria-hidden />
       <div className="mx-auto max-w-[560px]">
         <SkyBand now={now} latitude={s.profile.latitude}>

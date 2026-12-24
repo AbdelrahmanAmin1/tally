@@ -29,7 +29,7 @@ export function useRoute(): [Route, (r: Route) => void] {
     return () => window.removeEventListener('hashchange', on)
   }, [])
   const go = (r: Route) => {
-    if (r !== route) window.location.hash = `/${r}`
+    if (r !== route) window.location.hash = r
     window.scrollTo({ top: 0 })
   }
   return [route, go]

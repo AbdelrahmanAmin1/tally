@@ -43,7 +43,7 @@ function TimerChip({ compact }: { compact?: boolean }) {
   const ss = String(Math.floor((left % 60000) / 1000)).padStart(2, '0')
   return (
     <a
-      href="#/mind"
+      href="#mind"
       className={clsx('well flex items-center gap-2 rounded-2xl px-3 py-2 text-[13px] text-ink', compact && 'justify-center px-0')}
       title="Focus timer"
     >
@@ -180,7 +180,7 @@ export function Shell({ route, go, children }: { route: Route; go: (r: Route) =>
       <div className="app-bg" aria-hidden />
       {sidebar && <Sidebar route={route} go={go} />}
       <div className={clsx('min-h-dvh transition-[padding]', sidebar && (collapsed ? 'pl-[92px]' : 'pl-[256px]'))}>
-        <main className={clsx('mx-auto w-full max-w-[1280px] px-3.5 pt-3.5 sm:px-6 sm:pt-6 lg:px-8', sidebar ? 'pb-12' : 'pb-32')}>
+        <main className={clsx('mx-auto w-full max-w-[1280px] px-3.5 pt-[calc(14px+env(safe-area-inset-top))] sm:px-6 sm:pt-[calc(24px+env(safe-area-inset-top))] lg:px-8', sidebar ? 'pb-12' : 'pb-32')}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={route} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
               {children}
