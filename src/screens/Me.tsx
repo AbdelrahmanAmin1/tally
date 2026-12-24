@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { Copy, Download, Plus, Upload, X } from 'lucide-react'
-import { type ReactNode, useRef } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Button, ConfirmButton, Dot, Field, IconButton, Odo, Panel, PanelHead, ScreenHeader, Segmented, Select, TextInput } from '../components/ui'
 import { areaOf, lifeNumbers, suggestedCalories, tone } from '../lib/calc'
 import { fmtDay, iso, todayISO } from '../lib/date'
@@ -375,12 +375,45 @@ function ListsPanel({ className }: { className?: string }) {
   )
 }
 
+type Saver = { save: (r: { filename: string; data: string }) => Promise<{ status: string }> }
+type ClaudeHost = { claude?: { use?: (name: string) => Promise<unknown> } }
+
+/** In the Claude preview, files are saved through the host's downloads capability. */
+function useHostDownloads() {
+  const [saver, setSaver] = useState<Saver | null>(null)
+  useEffect(() => {
+    if (!__SINGLE_FILE__) return
+    let alive = true
+    ;(window as unknown as ClaudeHost).claude
+      ?.use?.('downloads')
+      .then((ns) => alive && setSaver((ns as Saver | null) ?? null))
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [])
+  return saver
+}
+
 function DataPanel({ className }: { className?: string }) {
   const s = useStore()
   const showToast = useUI((u) => u.showToast)
   const file = useRef<HTMLInputElement>(null)
-  const exportData = () => {
-    const blob = new Blob([JSON.stringify(pickData(useStore.getState()), null, 2)], { type: 'application/json' })
+  const saver = useHostDownloads()
+  const canDownload = !__SINGLE_FILE__ || !!saver
+  const exportData = async () => {
+    const json = JSON.stringify(pickData(useStore.getState()), null, 2)
+    if (saver) {
+      try {
+        const r = await saver.save({ filename: `tally-backup-${todayISO()}.json`, data: json })
+        if (r.status === 'saved') showToast('Backup saved')
+      } catch (e) {
+        const code = (e as { code?: string }).code
+        showToast(code === 'declined' ? 'Backup not saved' : 'Saving files isn’t available here. Use Copy backup instead.')
+      }
+      return
+    }
+    const blob = new Blob([json], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
@@ -405,9 +438,11 @@ function DataPanel({ className }: { className?: string }) {
     <Panel className={className}>
       <PanelHead title="Your data" sub="Everything stays in this browser on this device. No account, no servers. Download a backup now and then." />
       <div className="flex flex-wrap gap-2">
-        <Button onClick={exportData}>
-          <Download size={15} /> Download backup
-        </Button>
+        {canDownload && (
+          <Button onClick={exportData}>
+            <Download size={15} /> Download backup
+          </Button>
+        )}
         <Button
           onClick={async () => {
             try {
