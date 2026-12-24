@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/alexandria";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+@theme inline {
+  --font-sans: "Alexandria Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader Variable", ui-serif, Georgia, serif;
+
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
+  --color-wash: var(--wash);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-good-text: var(--good-text);
+  --color-bad-text: var(--bad-text);
+  --color-c1: var(--c1);
+  --color-c2: var(--c2);
+  --color-c3: var(--c3);
+  --color-c4: var(--c4);
+  --color-c5: var(--c5);
+  --color-c6: var(--c6);
+  --color-c7: var(--c7);
+  --color-c8: var(--c8);
+}
+
+/* ───────────────── Themes: accent + the hue the background leans to ───────────────── */
+:root {
+  --h: 228;
+  --sat: 46%;
+  --accent: #ffb65c;
+  --accent-deep: #9a5a0c;
+  --on-accent: #2b1903;
+}
+[data-theme="golden"]    { --h: 228; --sat: 46%; --accent: #ffb65c; --accent-deep: #9a5a0c; --on-accent: #2b1903; }
+[data-theme="aurora"]    { --h: 205; --sat: 50%; --accent: #5fe3c1; --accent-deep: #0f7a61; --on-accent: #03291f; }
+[data-theme="twilight"]  { --h: 252; --sat: 42%; --accent: #b9a2ff; --accent-deep: #5b3fc4; --on-accent: #1e1240; }
+[data-theme="bluehour"]  { --h: 218; --sat: 55%; --accent: #74b6ff; --accent-deep: #1d5fb0; --on-accent: #06213f; }
+[data-theme="rose"]      { --h: 318; --sat: 34%; --accent: #ff92b5; --accent-deep: #b0356a; --on-accent: #3a0a1e; }
+[data-theme="mars"]      { --h: 352; --sat: 36%; --accent: #ff7a70; --accent-deep: #b33a30; --on-accent: #3a0b07; }
+[data-theme="lagoon"]    { --h: 194; --sat: 52%; --accent: #3fd3e3; --accent-deep: #0b7482; --on-accent: #032b30; }
+[data-theme="meadow"]    { --h: 158; --sat: 34%; --accent: #8fd776; --accent-deep: #3c7f24; --on-accent: #0f2a06; }
+[data-theme="saffron"]   { --h: 34;  --sat: 34%; --accent: #ffd45e; --accent-deep: #8a6400; --on-accent: #2e2000; }
+[data-theme="moonstone"] { --h: 224; --sat: 12%; --accent: #c9d2e6; --accent-deep: #475273; --on-accent: #151b2e; }
+
+/* ───────────────── Light: morning haze ───────────────── */
+:root,
+[data-mode="light"] {
+  color-scheme: light;
+  --bg-top: hsl(var(--h) calc(var(--sat) * 0.8) 95%);
+  --bg-bottom: hsl(var(--h) calc(var(--sat) * 0.7) 89%);
+  --panel: rgb(255 255 255 / 0.74);
+  --panel-solid: #fbfcfe;
+  --wash: rgb(20 30 60 / 0.045);
+  --line: rgb(20 30 60 / 0.09);
+  --line-2: rgb(20 30 60 / 0.17);
+  --text: #141b33;
+  --text-2: #56607d;
+  --text-3: #858ea8;
+  --accent-text: var(--accent-deep);
+  --good: #0aac23;
+  --warn: #fbb315;
+  --bad: #dc3c3d;
+  --good-text: #006c10;
+  --bad-text: #b52b2c;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600;
+  --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
+  --mood-1: #ec4647; --mood-2: #f3a3a3; --mood-3: #dde2ec; --mood-4: #9dc8f7; --mood-5: #257de0;
+  --mood-ink-1: #ffffff; --mood-ink-2: #4a1414; --mood-ink-3: #141b33; --mood-ink-4: #0b2a4f; --mood-ink-5: #ffffff;
+  --shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 14px 34px -22px rgb(20 30 60 / 0.35);
+  --scrim: rgb(255 255 255 / 0.55);
+}
+
+/* ───────────────── Dark: midnight ink ───────────────── */
+[data-mode="dark"] {
+  color-scheme: dark;
+  --bg-top: hsl(var(--h) var(--sat) 13%);
+  --bg-bottom: hsl(var(--h) calc(var(--sat) + 6%) 7%);
+  --panel: rgb(255 255 255 / 0.055);
+  --panel-solid: hsl(var(--h) calc(var(--sat) * 0.7) 14%);
+  --wash: rgb(255 255 255 / 0.05);
+  --line: rgb(255 255 255 / 0.085);
+  --line-2: rgb(255 255 255 / 0.16);
+  --text: #eef1f8;
+  --text-2: #9ea7c0;
+  --text-3: #6d7795;
+  --accent-text: var(--accent);
+  --good: #0aac23;
+  --warn: #fbb315;
+  --bad: #dc3c3d;
+  --good-text: #53c556;
+  --bad-text: #f07878;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05;
+  --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
+  --mood-1: #eb6263; --mood-2: #93465a; --mood-3: #4b5579; --mood-4: #2a5c9c; --mood-5: #338ced;
+  --mood-ink-1: #ffffff; --mood-ink-2: #ffffff; --mood-ink-3: #ffffff; --mood-ink-4: #ffffff; --mood-ink-5: #ffffff;
+  --shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 44px -28px rgb(0 0 0 / 0.75);
+  --scrim: rgb(8 12 30 / 0.5);
+}
+
+/* ───────────────── Base ───────────────── */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--text);
+  background: var(--bg-bottom);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+}
+#root {
+  min-height: 100dvh;
+}
+::selection {
+  background: color-mix(in oklab, var(--accent) 45%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Page background: the theme's hue, lit softly by its accent */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70rem 42rem at 88% -12%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 62%),
+    radial-gradient(48rem 36rem at -12% 108%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+/* Glass panels — the quiet surface everything sits on */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+.well {
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.024em;
+  line-height: 0.95;
+}
+
+/* Tally counter: digits roll to their new value when you log something */
+.odo {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.odo-col {
+  display: inline-block;
+  height: 1em;
+  line-height: 1em;
+  overflow: hidden;
+  vertical-align: baseline;
+  text-align: center;
+}
+.odo-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.odo-strip > span {
+  height: 1em;
+  line-height: 1em;
+}
+.odo-ch {
+  display: inline-block;
+  height: 1em;
+  line-height: 1em;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Water surface: one period of the wave is 60 units, so moving 120 loops seamlessly */
+@keyframes wave-px {
+  from { transform: translateX(0); }
+  to { transform: translateX(-120px); }
+}
+.wave-front {
+  animation: wave-px 5s linear infinite;
+}
+.wave-back {
+  animation: wave-px 8s linear infinite reverse;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.95; }
+}
+.star {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes orb-think {
+  0%, 100% { transform: scale(1); filter: saturate(1); }
+  50% { transform: scale(1.08); filter: saturate(1.35); }
+}
+.orb-thinking {
+  animation: orb-think 0.9s ease-in-out infinite;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
