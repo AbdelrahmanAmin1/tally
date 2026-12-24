@@ -50,14 +50,14 @@ npm run build:single # one self-contained index.html in dist-single/
 
 Handy links while developing:
 
-- `/?demo=Luna` opens a fresh install filled with sample data
+- `/?demo=Nour` opens a fresh install filled with sample data, greeting Nour
 - `/?theme=aurora&mode=light&nav=dock` picks the look (`theme`: golden, aurora, twilight, bluehour, rose, mars, lagoon, meadow, saffron, moonstone)
 
 ## Install it on your phone
 
 Tally is a web app you can add to your home screen. Host the `dist/` folder anywhere static (GitHub Pages, Netlify, Vercel, Cloudflare Pages), open it on your phone, then choose **Add to Home Screen**. It works offline after the first visit.
 
-GitHub Pages: the included workflow deploys on every push to `main` once the repository is public (or on a plan that allows Pages for private repositories). Turn it on in **Settings → Pages → Source: GitHub Actions**.
+GitHub Pages: turn it on in **Settings → Pages → Source: GitHub Actions**. From then on the included workflow publishes every push to `main`; until then it skips without failing.
 
 ## Built with
 

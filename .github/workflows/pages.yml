@@ -1,8 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Runs only when the repository is public (GitHub Pages on private
-# repositories needs a paid plan). Enable it in Settings → Pages →
-# Source: GitHub Actions.
+# Deploys on every push to main once GitHub Pages is turned on
+# (Settings → Pages → Source: GitHub Actions). Until then it skips quietly.
 on:
   push:
     branches: [main]
@@ -18,8 +17,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --silent 2>/dev/null; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is off. Turn it on in Settings → Pages → Source: GitHub Actions to publish Tally."
+          fi
+
   deploy:
-    if: ${{ !github.event.repository.private }}
+    needs: check
+    if: needs.check.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

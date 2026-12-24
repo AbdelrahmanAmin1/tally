@@ -5,7 +5,7 @@ import './index.css'
 import type { Mode, NavStyle, ThemeId } from './store/types'
 import { useStore } from './store/useStore'
 
-// Handy links: ?demo=Luna opens a fresh install with sample data,
+// Handy links: ?demo=Nour opens a fresh install with sample data,
 // ?theme=aurora&mode=light&nav=dock picks the look.
 const params = new URLSearchParams(window.location.search)
 const store = useStore.getState()
