@@ -118,7 +118,7 @@ export default function Today() {
 /* ───────── tap to log ───────── */
 function Tile({ label, icon, children, className }: { label: string; icon: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div className={clsx('panel flex min-w-[176px] snap-start flex-col gap-3 rounded-[20px] p-4', className)}>
+    <div className={clsx('panel flex min-w-[176px] snap-start flex-col gap-3 rounded-[20px] p-4 sm:min-w-0', className)}>
       <p className="flex items-center gap-1.5 text-[12.5px] text-ink-2">
         <span className="text-ink-3">{icon}</span>
         {label}

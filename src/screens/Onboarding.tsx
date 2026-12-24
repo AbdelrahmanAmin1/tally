@@ -32,7 +32,7 @@ export default function Onboarding() {
         <Panel className="mt-3.5">
           <div className="space-y-4">
             <Field label="What should Tally call you?">
-              <TextInput autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Your first name" autoComplete="given-name" />
+              <TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Your first name" autoComplete="given-name" />
             </Field>
             <Field label="Your currency">
               <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
